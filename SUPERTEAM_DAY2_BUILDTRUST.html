@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>SUPERTEAM WORKSHOP • ДЕНЬ 2: BuildTrust</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; color: #1e293b; max-width: 850px; margin: 40px auto; padding: 0 20px; }
+  h1 { color: #0f172a; border-bottom: 2px solid #4f46e5; padding-bottom: 8px; font-size: 24px; }
+  h2 { color: #4f46e5; font-size: 18px; margin-top: -10px; }
+  h3 { color: #1e293b; background: #f1f5f9; padding: 8px 12px; border-radius: 8px; font-size: 16px; margin-top: 24px; border-left: 4px solid #4f46e5; }
+  h4 { color: #334155; margin-bottom: 6px; font-size: 14px; }
+  p, li { font-size: 13.5px; color: #334155; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+  th { background: #f8fafc; font-weight: bold; }
+  .highlight { background: #eff6ff; padding: 12px; border-radius: 8px; border: 1px solid #bfdbfe; font-size: 13.5px; }
+  @media print {
+    body { margin: 10px; }
+    h3 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+  <h1>SUPERTEAM WORKSHOP • ДЕНЬ 2: От проблемы к идее</h1>
+  <h2>Проект: BuildTrust (Solana DePIN / Notary)</h2>
+  <hr style="border:0; border-top:1px solid #e2e8f0; margin:20px 0;">
+  
+  <h3>Команда и участники</h3>
+  <p><strong>Команда:</strong> BuildTrust | <strong>Доступ:</strong> Прорабы, инженеры технадзора, генеральные подрядчики, руководители строительных проектов и заказчики.</p>
+
+  <h3>1 | Преимущества и ограничения команды</h3>
+  <ul>
+    <li><strong>Опыт и знания:</strong> Понимание болей строительного документооборота (акты скрытых работ, КС-2), опыт веб-разработки (Next.js/React, TypeScript), интеграция с Solana Web3 (@solana/web3.js, SHA-256).</li>
+    <li><strong>Доступ к людям:</strong> Знакомые прорабы, субподрядчики отделочных работ, инженеры ПТО, строительные чаты в Telegram/WhatsApp.</li>
+    <li><strong>Ограничения для MVP (5 дней):</strong> Сфокусироваться строго на одном действии: загрузка документа &rarr; генерация хэша &rarr; запись в Solana &rarr; мгновенная проверка на подлинность.</li>
+  </ul>
+
+  <h3>2 | Банк наблюдений</h3>
+  <ul>
+    <li><strong>Наблюдение 1 (Прораб):</strong> После скрытых работ отправляет фото в WhatsApp. Через месяц фото теряются в переписке, заказчик требует вскрывать отделку или задерживает оплату. <em>(Факт)</em></li>
+    <li><strong>Наблюдение 2 (Генподрядчик):</strong> При сдаче этапа отправляет PDF по почте. При спорах стороны не могут доказать, какая версия сметы была согласованной. <em>(Факт)</em></li>
+    <li><strong>Наблюдение 3 (Технадзор):</strong> Тратит часы на ручную сверку и подозрения в фальсификации фото задним числом. <em>(Факт)</em></li>
+  </ul>
+
+  <h3>3 | Проблемная гипотеза</h3>
+  <div class="highlight">
+    <strong>Формулировка проблемы:</strong> После завершения строительных или скрытых работ подрядчику трудно доказать неизменность, дату и подлинность переданных фотоотчетов и актов, а заказчик тратит много времени на проверку и рискует принять фальсифицированные или подмененные документы.
+  </div>
+
+  <h3>4 | Три разных направления</h3>
+  <ul>
+    <li><strong>ВАРИАНТ A: ИНСТРУМЕНТ (Web Notary Tool) &mdash; [ОСНОВНОЙ ВЫБОР]:</strong> Загрузить акт/фото &rarr; получить SHA-256 отпечаток &rarr; зафиксировать в Solana &rarr; мгновенно проверить перетаскиванием файла. Прототип готов за 2-3 дня.</li>
+    <li><strong>ВАРИАНТ B: СЕРВИС / КООРДИНАЦИЯ (Smart Multi-Sign Workflow):</strong> Подрядчик создает акт &rarr; Заказчик утверждает цифровой подписью в один клик.</li>
+    <li><strong>ВАРИАНТ C: ИНФРАСТРУКТУРА (Proof-of-Construction API):</strong> API / SDK для автоматической фиксации каждого шага строительства в блокчейне из сторонних BIM/CRM систем.</li>
+  </ul>
+
+  <h3>6 | Матрица выбора</h3>
+  <table>
+    <tr><th>КРИТЕРИЙ</th><th>A (Инструмент)</th><th>B (Сервис)</th><th>C (Инфраструктура)</th></tr>
+    <tr><td>Конкретная проблема и ситуация</td><td><strong>2</strong></td><td>2</td><td>1</td></tr>
+    <tr><td>Доступ минимум к 5 пользователям</td><td><strong>2</strong></td><td>1</td><td>0</td></tr>
+    <tr><td>Повторяемость и важность проблемы</td><td><strong>2</strong></td><td>2</td><td>2</td></tr>
+    <tr><td>Риск проверяется за 1-2 дня</td><td><strong>2</strong></td><td>1</td><td>0</td></tr>
+    <tr><td>MVP сводится к одному действию</td><td><strong>2</strong></td><td>1</td><td>1</td></tr>
+    <tr><td>Есть обоснованная роль Solana</td><td><strong>2</strong></td><td>2</td><td>2</td></tr>
+    <tr><td>Есть преимущество команды</td><td><strong>2</strong></td><td>1</td><td>1</td></tr>
+    <tr style="background:#eff6ff;"><td><strong>ИТОГО</strong></td><td><strong>14 / 14</strong> &#127942;</td><td><strong>10 / 14</strong></td><td><strong>7 / 14</strong></td></tr>
+  </table>
+
+  <h3>7 | Проверка роли Solana</h3>
+  <p><strong>Solana отвечает за:</strong> мгновенную, дешевую (&lt;/bin/zsh.001) и неизменяемую фиксацию цифрового отпечатка (хэша) документа и точного времени сети (Proof of History). В обычном Web2 базе данных владелец сервера может подменить дату или файл задним числом.</p>
+  <p><strong>Onchain:</strong> SHA-256 хэш документа, цифровая подпись, timestamp, номер акта. | <strong>Offchain:</strong> Сами тяжелые PDF, чертежи и фото.</p>
+
+  <h3>8 | Ценностное предложение</h3>
+  <p>Для <strong>генерального подрядчика и прораба</strong>, который <strong>сдает выполненные работы</strong>, наш продукт помогает <strong>защитить подлинность и дату акта</strong> через <strong>генерацию цифрового отпечатка в блокчейне</strong>. В отличие от <strong>WhatsApp и почты</strong>, он <strong>гарантирует 100% защиту от подделки</strong>. Solana нужна для <strong>независимого и неизменяемого доказательства времени и авторства</strong>.</p>
+
+  <h3>9 | Решение команды</h3>
+  <ul>
+    <li><strong>Основная гипотеза:</strong> Строители и заказчики заинтересованы в простом инструменте подтверждения подлинности актов и фотоотчетов в 1 клик.</li>
+    <li><strong>Главный риск:</strong> Консервативность строительного сектора.</li>
+    <li><strong>Критерий отказа:</strong> Если из 5 опрошенных никто не увидит ценности в защите от подмены документов.</li>
+  </ul>
+
+  <h3>10 | Короткое представление (Pitch)</h3>
+  <div class="highlight">
+    Мы выбрали <strong>Вариант А (Инструмент цифрового нотариата BuildTrust)</strong> для <strong>генерального подрядчика и заказчика</strong>, который сталкивается со <strong>спорами о подлинности и дате выполненных строительных актов и фотоотчетов</strong>. Сейчас он использует <strong>WhatsApp, почту и бумажные сканы</strong>. Мы обещаем <strong>мгновенную криптографическую защиту от подделки документов</strong>, а Solana отвечает за <strong>неизменяемую фиксацию хэша и времени</strong>. Завтра проверяем <strong>готовность 5 представителей строительной сферы использовать такой верификатор</strong>. Если <strong>они не увидят проблемы в подмене документов</strong>, мы изменим или остановим гипотезу.
+  </div>
+</body>
+</html>
